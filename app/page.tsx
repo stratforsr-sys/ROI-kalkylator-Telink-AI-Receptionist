@@ -8,7 +8,6 @@ import { calculateAllROI } from '@/lib/calculations';
 import { formatSwedishCurrency } from '@/lib/formatting';
 import { NumberField } from '@/components/ui/NumberField';
 import { DropletCard } from '@/components/ui/DropletCard';
-import { KPITriplet } from '@/components/ui/KPITriplet';
 import {
   ScenarioToggles,
   scenarioPresets,
@@ -361,8 +360,6 @@ export default function ROICalculatorPage() {
 
           {/* Höger kolumn: Resultat (sticky på desktop) */}
           <div className="lg:sticky lg:top-8 lg:self-start space-y-6">
-            <KPITriplet results={results} />
-
             {/* Detaljerad breakdown */}
             <DropletCard>
               <h3 className="text-xl font-bold text-white mb-4">Status quo (utan AI)</h3>
