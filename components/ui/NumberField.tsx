@@ -59,9 +59,9 @@ export function NumberField({
 
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="block text-sm font-medium text-white">
+      <label htmlFor={id} className="block text-sm font-medium text-gray-700">
         {label}
-        {required && <span className="text-red-300 ml-1">*</span>}
+        {required && <span className="text-red-500 ml-1">*</span>}
       </label>
 
       <div className="relative">
@@ -74,11 +74,11 @@ export function NumberField({
           onBlur={handleBlur}
           className={cn(
             'w-full px-4 py-3 rounded-lg',
-            'bg-white/20 backdrop-blur-sm',
+            'bg-white',
             'border-2 transition-colors',
-            'text-white placeholder-white/50',
+            'text-gray-900 placeholder-gray-400',
             'focus-ring',
-            showError ? 'border-red-400' : 'border-white/30 focus:border-white/60'
+            showError ? 'border-red-400' : 'border-gray-300 focus:border-green-500'
           )}
           aria-invalid={showError ? 'true' : 'false'}
           aria-describedby={
@@ -87,14 +87,14 @@ export function NumberField({
         />
 
         {suffix && (
-          <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 font-medium pointer-events-none">
+          <span className="absolute right-4 top-1/2 -translate-y-1/2 text-green-600 font-medium pointer-events-none">
             {suffix}
           </span>
         )}
       </div>
 
       {helperText && !showError && (
-        <p id={`${id}-helper`} className="text-sm text-white/70">
+        <p id={`${id}-helper`} className="text-sm text-gray-600">
           {helperText}
         </p>
       )}
@@ -102,7 +102,7 @@ export function NumberField({
       {showError && (
         <p
           id={`${id}-error`}
-          className="text-sm text-red-300 flex items-center gap-2"
+          className="text-sm text-red-600 flex items-center gap-2"
           role="alert"
         >
           <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">

@@ -11,12 +11,12 @@ interface ExportBarProps {
 export function ExportBar({ inputs, results, onGeneratePDF, onShareLink }: ExportBarProps) {
   return (
     <DropletCard className="flex flex-col sm:flex-row gap-4 items-center justify-between">
-      <p className="text-white font-medium">Dela din kalkyl</p>
+      <p className="text-gray-700 font-medium">Dela din kalkyl</p>
 
       <div className="flex gap-3">
         <button
           onClick={onShareLink}
-          className="px-6 py-3 bg-white/20 hover:bg-white/30 text-white rounded-lg font-medium transition-all focus-ring flex items-center gap-2"
+          className="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg font-medium transition-all focus-ring flex items-center gap-2"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -31,7 +31,7 @@ export function ExportBar({ inputs, results, onGeneratePDF, onShareLink }: Expor
 
         <button
           onClick={onGeneratePDF}
-          className="px-6 py-3 bg-white text-[#2aa7a1] rounded-lg font-medium transition-all hover:shadow-lg hover:scale-105 focus-ring flex items-center gap-2"
+          className="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-all hover:shadow-lg focus-ring flex items-center gap-2"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path

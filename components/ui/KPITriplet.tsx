@@ -13,7 +13,7 @@ function KPICard({ label, value, subtext, variant }: KPICardProps) {
   const variantStyles = {
     danger: 'from-red-500/20 to-red-600/20 border-red-400/30',
     success: 'from-green-500/20 to-green-600/20 border-green-400/30',
-    info: 'from-blue-500/20 to-blue-600/20 border-blue-400/30',
+    info: 'from-green-500/20 to-green-600/20 border-green-400/30',
   };
 
   return (

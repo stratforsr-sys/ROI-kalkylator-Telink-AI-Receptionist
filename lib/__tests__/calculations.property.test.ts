@@ -4,20 +4,19 @@ import { calculateAllROI } from '../calculations';
 import type { ROIInputs } from '../calculations';
 
 describe('ROI Calculations - Property Tests', () => {
-  it('should be monotonically increasing with dailyCalls', () => {
+  it('should be monotonically increasing with missedCallsAbsolute', () => {
     fc.assert(
       fc.property(
-        fc.integer({ min: 0, max: 500 }),
-        fc.integer({ min: 0, max: 500 }),
-        fc.integer({ min: 1, max: 100 }),
+        fc.integer({ min: 0, max: 100 }),
+        fc.integer({ min: 0, max: 100 }),
         fc.integer({ min: 100, max: 5000 }),
-        (calls1, calls2, missedPercent, valuePerCall) => {
-          const lower = Math.min(calls1, calls2);
-          const higher = Math.max(calls1, calls2);
+        (missed1, missed2, valuePerCall) => {
+          const lower = Math.min(missed1, missed2);
+          const higher = Math.max(missed1, missed2);
 
           const baseInputs: ROIInputs = {
-            dailyCalls: lower,
-            missedCallPercent: missedPercent,
+            dailyCalls: 50,
+            missedCallsAbsolute: lower,
             valuePerCallSEK: valuePerCall,
             staffHourlyCostSEK: 350,
             adminHoursPerDay: 2,
@@ -32,9 +31,9 @@ describe('ROI Calculations - Property Tests', () => {
           };
 
           const resultsLower = calculateAllROI(baseInputs);
-          const resultsHigher = calculateAllROI({ ...baseInputs, dailyCalls: higher });
+          const resultsHigher = calculateAllROI({ ...baseInputs, missedCallsAbsolute: higher });
 
-          // Mer samtal → högre tappad intäkt → högre status quo kostnad
+          // Fler missade samtal → högre tappad intäkt → högre status quo kostnad
           expect(resultsHigher.statusQuo.lostRevenuePerYear).toBeGreaterThanOrEqual(
             resultsLower.statusQuo.lostRevenuePerYear
           );
@@ -43,14 +42,14 @@ describe('ROI Calculations - Property Tests', () => {
     );
   });
 
-  it('should respect bounds: missedCallPercent 0-100', () => {
+  it('should respect bounds: missedCallsAbsolute >= 0', () => {
     fc.assert(
       fc.property(
-        fc.double({ min: 0, max: 100, noNaN: true }),
-        (percent) => {
+        fc.integer({ min: 0, max: 100 }),
+        (missedCalls) => {
           const inputs: ROIInputs = {
             dailyCalls: 50,
-            missedCallPercent: percent,
+            missedCallsAbsolute: missedCalls,
             valuePerCallSEK: 1000,
             staffHourlyCostSEK: 350,
             adminHoursPerDay: 2,
@@ -79,7 +78,7 @@ describe('ROI Calculations - Property Tests', () => {
       fc.property(
         fc.record({
           dailyCalls: fc.integer({ min: 0, max: 200 }),
-          missedCallPercent: fc.double({ min: 0, max: 100, noNaN: true }),
+          missedCallsAbsolute: fc.integer({ min: 0, max: 100 }),
           valuePerCallSEK: fc.integer({ min: 0, max: 10000 }),
           staffHourlyCostSEK: fc.integer({ min: 0, max: 1000 }),
           adminHoursPerDay: fc.double({ min: 0, max: 8, noNaN: true }),

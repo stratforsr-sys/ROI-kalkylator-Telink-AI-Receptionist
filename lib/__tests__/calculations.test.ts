@@ -5,7 +5,7 @@ import type { ROIInputs } from '../calculations';
 describe('ROI Calculations', () => {
   const baseInputs: ROIInputs = {
     dailyCalls: 50,
-    missedCallPercent: 27,
+    missedCallsAbsolute: 13,
     valuePerCallSEK: 800,
     staffHourlyCostSEK: 350,
     adminHoursPerDay: 2,
@@ -50,7 +50,7 @@ describe('ROI Calculations', () => {
     const zeroInputs: ROIInputs = {
       ...baseInputs,
       dailyCalls: 0,
-      missedCallPercent: 0,
+      missedCallsAbsolute: 0,
       valuePerCallSEK: 0,
       adminHoursPerDay: 0,
       extraJobsPerWeekWithAutomation: 0,
@@ -69,7 +69,7 @@ describe('ROI Calculations', () => {
     const inputs: ROIInputs = {
       ...baseInputs,
       dailyCalls: 1,
-      missedCallPercent: 1,
+      missedCallsAbsolute: 1,
       valuePerCallSEK: 1,
       adminHoursPerDay: 0,
       extraJobsPerWeekWithAutomation: 0,

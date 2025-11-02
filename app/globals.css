@@ -55,20 +55,16 @@
 
 body {
   @apply min-h-screen text-gray-900 antialiased;
-  background: linear-gradient(
-    135deg,
-    hsl(176, 60%, 40%) 0%,
-    hsl(195, 60%, 45%) 100%
-  );
+  background: #e8f4f8;
   background-attachment: fixed;
 }
 
 /* Utility classes */
 .glass-droplet {
-  backdrop-filter: blur(var(--glass-blur));
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background: #F4FEFF;
+  border: 1px solid rgba(42, 167, 161, 0.1);
+  box-shadow: 0 2px 8px rgba(42, 167, 161, 0.06),
+              0 1px 2px rgba(42, 167, 161, 0.04);
 }
 
 .droplet-shape {
@@ -76,20 +72,20 @@ body {
 }
 
 .focus-ring {
-  @apply focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-transparent;
+  @apply focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:ring-offset-2;
 }
 
 /* Custom range input styling for Swedish scenario sliders */
 input[type="range"] {
-  @apply w-full h-2 bg-white/20 rounded-lg appearance-none cursor-pointer;
+  @apply w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer;
 }
 
 input[type="range"]::-webkit-slider-thumb {
-  @apply appearance-none w-5 h-5 rounded-full bg-white shadow-lg cursor-pointer;
+  @apply appearance-none w-5 h-5 rounded-full bg-green-600 shadow-lg cursor-pointer;
 }
 
 input[type="range"]::-moz-range-thumb {
-  @apply w-5 h-5 rounded-full bg-white shadow-lg cursor-pointer border-0;
+  @apply w-5 h-5 rounded-full bg-green-600 shadow-lg cursor-pointer border-0;
 }
 
 input[type="range"]::-webkit-slider-runnable-track {

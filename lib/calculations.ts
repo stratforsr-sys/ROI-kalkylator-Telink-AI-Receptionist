@@ -3,7 +3,7 @@
 export interface ROIInputs {
   // Samtalsvolym
   dailyCalls: number;              // heltal ≥ 0, default: 50
-  missedCallPercent: number;       // 0-100, default: 20
+  missedCallsAbsolute: number;     // heltal ≥ 0, default: 10 (antal missade samtal per dag)
   valuePerCallSEK: number;         // ≥ 0, default: 1000
 
   // Personal & administration
@@ -50,7 +50,7 @@ export interface ROIResults {
 
 // 1. Status Quo (Cost of Inaction)
 export function calculateMissedCallsPerDay(inputs: ROIInputs): number {
-  return inputs.dailyCalls * (inputs.missedCallPercent / 100);
+  return inputs.missedCallsAbsolute;
 }
 
 export function calculateLostRevenuePerYear(inputs: ROIInputs): number {

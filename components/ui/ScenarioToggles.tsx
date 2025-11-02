@@ -51,7 +51,7 @@ export function ScenarioToggles({
 }: ScenarioTogglesProps) {
   return (
     <DropletCard className="space-y-6">
-      <h3 className="text-lg font-semibold text-white">Välj scenario</h3>
+      <h3 className="text-lg font-semibold text-gray-800">Välj scenario</h3>
 
       {/* Preset-knappar */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -63,8 +63,8 @@ export function ScenarioToggles({
               'px-4 py-3 rounded-lg font-medium transition-all',
               'focus-ring',
               selected === scenario
-                ? 'bg-white text-[#2aa7a1] shadow-lg scale-105'
-                : 'bg-white/20 text-white hover:bg-white/30'
+                ? 'bg-green-600 text-white shadow-lg scale-105'
+                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             )}
           >
             {scenario.charAt(0).toUpperCase() + scenario.slice(1)}
@@ -74,9 +74,9 @@ export function ScenarioToggles({
 
       {/* Sliders när "egen" är vald */}
       {selected === 'egen' && (
-        <div className="space-y-4 pt-4 border-t border-white/20">
+        <div className="space-y-4 pt-4 border-t border-gray-200">
           <div>
-            <label className="block text-sm font-medium text-white mb-2">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
               Elimineringsgrad missade samtal:{' '}
               {formatPercent(currentConfig.eliminationRateMissedCalls, 0)}
             </label>
@@ -94,7 +94,7 @@ export function ScenarioToggles({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-white mb-2">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
               Reduktion av admintid: {formatPercent(currentConfig.reductionRateAdmin, 0)}
             </label>
             <input
@@ -111,7 +111,7 @@ export function ScenarioToggles({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-white mb-2">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
               Multiplikator extra jobb:{' '}
               {formatSwedishNumber(currentConfig.multiplierExtraJobs, 1)}x
             </label>
@@ -132,7 +132,7 @@ export function ScenarioToggles({
 
       {/* Info om valt scenario */}
       {selected !== 'egen' && (
-        <div className="text-sm text-white/80 bg-white/10 rounded-lg p-3">
+        <div className="text-sm text-gray-700 bg-green-50 rounded-lg p-3">
           <p className="font-medium mb-1">Detta scenario antar:</p>
           <ul className="space-y-1 ml-4 list-disc">
             <li>

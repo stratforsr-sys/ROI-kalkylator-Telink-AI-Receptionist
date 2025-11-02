@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const roiInputSchema = z.object({
   dailyCalls: z.number().int('Ange ett heltal').min(0, 'Ange ett heltal 0 eller högre'),
-  missedCallPercent: z.number().min(0, 'Ange ett tal mellan 0 och 100').max(100, 'Ange ett tal mellan 0 och 100'),
+  missedCallsAbsolute: z.number().int('Ange ett heltal').min(0, 'Ange ett heltal 0 eller högre'),
   valuePerCallSEK: z.number().min(0, 'Ange ett positivt tal'),
   staffHourlyCostSEK: z.number().min(0, 'Ange ett positivt tal'),
   adminHoursPerDay: z.number().min(0, 'Ange ett positivt tal'),
