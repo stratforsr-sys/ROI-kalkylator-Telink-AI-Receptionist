@@ -1,6 +1,6 @@
 # Telink ROI-kalkylator
 
-Beräkna värdet av Telinks AI-receptionist + växellösning. En fullstack ROI-kalkylator byggd med Next.js 14, TypeScript, React och Tailwind CSS.
+En fullstack ROI-kalkylator byggd med Next.js 14, TypeScript, React och Tailwind CSS.
 
 ## 🚀 Kom igång
 

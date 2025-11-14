@@ -243,9 +243,6 @@ export default function ROICalculatorPage() {
               className="w-full max-w-md px-4 py-2 text-center text-lg border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
             />
           </div>
-          <p className="text-xl text-gray-600">
-            Beräkna värdet av Telinks AI-receptionist + växel
-          </p>
         </div>
 
         {/* Error Summary */}
@@ -352,7 +349,6 @@ export default function ROICalculatorPage() {
                   onChange={(v) => setValue('monthlyCostAISEK', v)}
                   error={errors.monthlyCostAISEK?.message}
                   suffix="kr/mån"
-                  helperText="5 000 kr för AI, 6 000 kr för AI + växel (bindning 36 mån)"
                 />
               </div>
             </DropletCard>
@@ -404,8 +400,8 @@ export default function ROICalculatorPage() {
             </button>
           </div>
 
-          {/* Höger kolumn: Resultat (sticky på desktop) */}
-          <div className="lg:sticky lg:top-8 lg:self-start space-y-6">
+          {/* Höger kolumn: Resultat */}
+          <div className="space-y-6">
             {/* Detaljerad breakdown */}
             <DropletCard>
               <h3 className="text-xl font-bold text-gray-800 mb-6">Status quo (utan AI)</h3>
@@ -476,18 +472,6 @@ export default function ROICalculatorPage() {
                 </div>
               </div>
             </DropletCard>
-
-            {/* Break-even */}
-            {results.breakEven.callsPerDay !== null && (
-              <DropletCard className="bg-green-50 border-2 border-green-200">
-                <h3 className="text-lg font-semibold text-green-800 mb-2">Break-even</h3>
-                <p className="text-gray-700">
-                  Du behöver minst{' '}
-                  <span className="font-bold text-xl text-green-600">{results.breakEven.callsPerDay}</span>{' '}
-                  samtal per dag för att nå break-even med dessa antaganden.
-                </p>
-              </DropletCard>
-            )}
 
             {/* Export */}
             <ExportBar

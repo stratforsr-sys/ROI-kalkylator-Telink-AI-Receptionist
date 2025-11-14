@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "ROI-kalkylator - Telink AI-receptionist",
-  description: "Beräkna värdet av Telinks AI-receptionist + växellösning. Få en tydlig bild av ROI, payback-tid och potentiella besparingar.",
+  description: "Få en tydlig bild av ROI, payback-tid och potentiella besparingar.",
 };
 
 export default function RootLayout({

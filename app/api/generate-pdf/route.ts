@@ -179,21 +179,6 @@ export async function POST(req: NextRequest) {
 
     y += 28;
 
-    // ========== BREAK-EVEN DROPLET CARD ==========
-    if (results.breakEven.callsPerDay !== null) {
-      cardY = drawDropletCard(y, 18, [240, 253, 244]);
-      doc.setFontSize(11);
-      doc.setTextColor(22, 101, 52);
-      doc.setFont('helvetica', 'bold');
-      doc.text('Break-even:', cardMargin + cardPadding, cardY + 4);
-      doc.setFont('helvetica', 'normal');
-      doc.text(
-        `Minst ${results.breakEven.callsPerDay} samtal/dag behövs`,
-        cardMargin + cardPadding + 28,
-        cardY + 4
-      );
-    }
-
     // Konvertera till blob
     console.log('Konverterar till PDF blob...');
     const pdfBlob = doc.output('blob');
